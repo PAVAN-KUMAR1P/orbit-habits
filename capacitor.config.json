@@ -1,0 +1,10 @@
+{
+  "appId": "com.orbithabits.app",
+  "appName": "Orbit",
+  "webDir": "dist",
+  "backgroundColor": "#04060b",
+  "android": { "allowMixedContent": false },
+  "plugins": {
+    "SystemBars": { "style": "DARK", "initialViewportFitValueHint": "cover" }
+  }
+}

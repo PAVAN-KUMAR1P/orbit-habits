@@ -1,0 +1,28 @@
+# Installed packages and build results. `npm install` and `npm run build` bring them back.
+node_modules/
+dist/
+releases/
+*.tsbuildinfo
+*.apk
+*.aab
+
+# Private. Never publish these.
+.env*
+# The key that proves app updates come from you. Keep a copy somewhere safe.
+android-signing/
+*.keystore
+*.jks
+*.p12
+*.pem
+
+# Logs and caches
+*.log
+.wrangler/
+coverage/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

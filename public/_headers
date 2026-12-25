@@ -1,0 +1,15 @@
+# Settings for Cloudflare Pages.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# The contents are part of the name, so these never change.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Always asked for again, so updates arrive.
+/sw.js
+  Cache-Control: no-cache
