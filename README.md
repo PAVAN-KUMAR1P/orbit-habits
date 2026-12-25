@@ -17,16 +17,14 @@ The service worker runs only in the built version, on `localhost` or an `https` 
 
 ## Publishing
 
-The app is hosted on Cloudflare Pages, which is free. Only the app's own files go online. Habits stay in each
-person's browser.
+Every upload to `main` is tested, built and published to GitHub Pages by `.github/workflows/publish.yml`:
+https://pavan-kumar1p.github.io/orbit-habits/
 
-```bash
-npx wrangler@latest login    # once, opens the browser to sign in
-npm run deploy               # tests, builds and publishes
-```
+Only the app's own files go online. Habits stay in each person's browser. Phones pick up a new version the next
+time they open the app while online.
 
-Phones pick up a new version the next time they open the app while online. `public/_headers` holds the
-security settings, and `wrangler.toml` holds the project's name.
+Cloudflare Pages works too: `npx wrangler@latest login` once, then `npm run deploy`. It also applies the security
+settings in `public/_headers`, which GitHub Pages does not support.
 
 ## Where things are
 

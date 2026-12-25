@@ -5,6 +5,7 @@ import { CrashScreen } from './components/CrashScreen';
 import './index.css';
 import { getWidgetSnapshot } from './lib/storage';
 import { store } from './lib/store';
+import { registerOfflineHelper } from './lib/offline';
 import { isAndroidApp } from './native/platform';
 import type { WidgetSnapshot } from './types';
 
@@ -30,11 +31,7 @@ createRoot(document.getElementById('root')!).render(
 
 if (isAndroidApp()) {
   void import('./native/android').then(({ handleBackButton }) => handleBackButton());
-} else if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+} else if (import.meta.env.PROD) {
   // Not in the Android app: its files are already on the phone, and a saved copy could outlive an update.
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {
-      // Not on https or localhost. The app works, but only while online.
-    });
-  });
+  registerOfflineHelper();
 }
