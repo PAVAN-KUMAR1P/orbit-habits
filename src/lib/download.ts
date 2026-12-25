@@ -1,14 +1,20 @@
 import { isAndroidApp } from '../native/platform';
 
-/** Hands a file to the user. Resolves to false if they closed the share sheet without choosing anything. */
-export async function saveFile(text: string, fileName: string): Promise<boolean> {
+export interface SavedFile {
+  isSaved: boolean;
+  /** The folder on an Android phone. The website cannot know where a download went. */
+  folder?: string;
+}
+
+/** Hands a file to the user. */
+export async function saveFile(text: string, fileName: string): Promise<SavedFile> {
   if (isAndroidApp()) {
     const { shareFile } = await import('../native/android');
     try {
-      await shareFile(text, fileName);
-      return true;
+      const folder = await shareFile(text, fileName);
+      return folder ? { isSaved: true, folder } : { isSaved: true };
     } catch {
-      return false;
+      return { isSaved: false };
     }
   }
 
@@ -21,5 +27,5 @@ export async function saveFile(text: string, fileName: string): Promise<boolean>
   link.remove();
   // Some phones start the download late, so the address stays valid for a while.
   window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
-  return true;
+  return { isSaved: true };
 }

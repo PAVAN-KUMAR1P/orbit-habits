@@ -33,15 +33,33 @@ export function handleBackButton() {
   });
 }
 
-/** Apps cannot start a download, so a backup goes through the share sheet: Drive, Files, mail or a chat. */
-export async function shareFile(text: string, fileName: string) {
-  const { uri } = await Filesystem.writeFile({
-    path: fileName,
-    data: text,
-    directory: Directory.Cache,
-    encoding: Encoding.UTF8,
-  });
-  await Share.share({ title: fileName, files: [uri], dialogTitle: 'Save your backup' });
+/** Where backups land on the phone. Files here stay even if the app is removed. */
+const BACKUP_FOLDER = 'Orbit';
+
+/**
+ * Apps cannot start a download. So a file is first saved to Documents/Orbit, and then
+ * offered to other apps such as Drive or mail. Returns the place it was saved, or null
+ * if Android refused and sharing was the only way out (Android 10 and older).
+ */
+export async function shareFile(text: string, fileName: string): Promise<string | null> {
+  const file = { data: text, encoding: Encoding.UTF8, recursive: true };
+  const savedTo = await Filesystem.writeFile({
+    ...file,
+    path: `${BACKUP_FOLDER}/${fileName}`,
+    directory: Directory.Documents,
+  }).then(
+    () => `Documents/${BACKUP_FOLDER}`,
+    () => null,
+  );
+
+  const { uri } = await Filesystem.writeFile({ ...file, path: fileName, directory: Directory.Cache });
+  try {
+    await Share.share({ title: fileName, files: [uri], dialogTitle: 'Send your backup somewhere safe' });
+  } catch (error) {
+    // Closed without choosing an app. That is fine once the file is on the phone.
+    if (!savedTo) throw error;
+  }
+  return savedTo;
 }
 
 export const keepScreenOn = () => KeepAwake.keepAwake();

@@ -42,8 +42,10 @@ export function SettingsScreen({ state }: { state: AppState }) {
   const lastExport = state.settings.lastExportAt;
 
   async function exportFile() {
-    const isSaved = await saveFile(exportBackup(state), `habit-tracker-${currentDay()}.json`);
-    if (isSaved) store.dispatch(updateSettings({ lastExportAt: new Date().toISOString() }));
+    const { isSaved, folder } = await saveFile(exportBackup(state), `habit-tracker-${currentDay()}.json`);
+    if (!isSaved) return;
+    store.dispatch(updateSettings({ lastExportAt: new Date().toISOString() }));
+    if (folder) store.announce(`Backup saved in ${folder}`);
   }
 
   async function chooseFile(event: ChangeEvent<HTMLInputElement>) {

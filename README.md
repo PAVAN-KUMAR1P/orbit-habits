@@ -26,6 +26,18 @@ time they open the app while online.
 Cloudflare Pages works too: `npx wrangler@latest login` once, then `npm run deploy`. It also applies the security
 settings in `public/_headers`, which GitHub Pages does not support.
 
+## Android app
+
+`android/` packages the same app as an APK. It has no internet permission.
+
+```bash
+npm run build && npx cap sync android
+cd android && ./gradlew assembleRelease
+```
+
+The signing key is read from `android-signing/`, which is not in this repository. Raise `version` in
+`package.json` before each release, or phones will refuse the update.
+
 ## Where things are
 
 | Path | What it holds |

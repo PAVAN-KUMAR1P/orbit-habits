@@ -82,12 +82,13 @@ Named **Orbit** (`com.orbithabits.app`), version 1.0.0, for Android 8 and newer.
 - [x] Android project in `android/`, with its own app icons
 - [x] The app has no internet permission, so it cannot go online
 - [x] Back button: closes an open panel, then goes to Today, then minimizes the app
-- [x] Backups are saved through the Android share sheet (Drive, Files, mail or a chat)
+- [x] Backups are saved to Documents/Orbit on the phone, then offered to other apps such as Drive or mail
+- [x] A safe copy of every change, because Android writes local storage to disk only after a few seconds
 - [x] The screen stays on during a focus session
 - [x] Habits are included in Android's encrypted backup and phone-to-phone transfer
 - [x] Draws edge to edge, portrait only
 - [x] Release signing set up, with the key in `android-signing/` (not in git)
-- [ ] No APK built yet, and not tried on a phone or emulator
+- [x] Signed APK, about 3 MB, tested on a virtual phone (section 12)
 
 **Keep a private copy of `android-signing/`.** Updates to an installed app must be signed with the same key.
 
@@ -126,11 +127,12 @@ The project structure follows [streaky-todo](https://github.com/sharmadhiraj/str
 
 ## 12. Checked
 
-The first three were run again after the Android code was added. The rest are from earlier checks of the website.
+The first three and the offline check were run again after the Android code was added. The rest are from earlier
+checks of the website.
 
 | Check | Result |
 |---|---|
-| Automated tests | 57 of 57 pass |
+| Automated tests | 64 of 64 pass |
 | TypeScript | No errors |
 | Known security problems in packages | None |
 | Offline reload of the final build | Works, 3D included |
@@ -139,7 +141,20 @@ The first three were run again after the Android code was added. The rest are fr
 | Reduced motion | The picture stays completely still |
 | Size of the download | About 300 KB of code, half of it 3D that loads after the app is usable |
 
-**Not checked:** a real phone, the Android app, iPhone Safari, and a screen reader.
+The Android app, on a virtual phone with Android 16:
+
+| Check | Result |
+|---|---|
+| Tap, then force-close 0.4 seconds later | 5 of 5 taps kept. With local storage alone, 0 of 3 were. |
+| Restart the phone, update the app, airplane mode | Everything kept |
+| Local storage wiped or damaged | Repaired from the safe copy |
+| Focus timer after closing the app | Correct |
+| Uninstall, reinstall, restore from Android's backup | Everything back |
+| Five years of heavy use, 18,250 entries | Works, a tap takes about 0.2 seconds |
+
+A force-close within about 0.15 seconds of a tap can still lose that tap.
+
+**Not checked:** a real phone, iPhone Safari, and a screen reader.
 
 ## 13. Not implemented
 
